@@ -41,11 +41,44 @@ def check_message(message, red_flags):
     return score, reasons
 
 
+def get_verdict(score):
+    if score >= 6:
+        return "Scam"
+    elif score >= 3:
+        return "Suspicious"
+    else:
+        return "Stan"
+
+
+def print_result(score, verdict, reasons):
+    print()
+    print("Verdict:", verdict, "(risk score " + str(score) + ")")
+    if len(reasons) == 0:
+        print("No red flags found. Still buy through official sellers when you can!")
+    else:
+        print("Red flags found:")
+        for reason in reasons:
+            print(" -", reason)
+    if verdict != "Stan":
+        print("Next steps: don't send money yet. Buy through official resale like Ticketmaster,")
+        print("pay with a credit card, and report scams at https://reportfraud.ftc.gov")
+    print()
+
+
 # program flow
 print("Welcome to Stan or Scam? 🚨")
+print("Paste a ticket seller's post or DM and I'll check it for scam red flags.")
+print()
 red_flags = load_red_flags("red_flags.txt")
-message = input("Paste the seller's message: ")
-score, reasons = check_message(message, red_flags)
-print("Risk score:", score)
-for reason in reasons:
-    print(" -", reason)
+
+while True:
+    message = input("Paste the seller's message (or type quit): ")
+    if message.lower().strip() == "quit":
+        break
+    elif message.strip() == "":
+        print("Please paste a message first.")
+    else:
+        score, reasons = check_message(message, red_flags)
+        print_result(score, get_verdict(score), reasons)
+
+print("Goodbye! Stay safe out there.")
