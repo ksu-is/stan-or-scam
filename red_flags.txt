@@ -1,0 +1,24 @@
+# Stan or Scam? red flags
+# Each line is: phrase|points|why it is a red flag
+# Phrases are lowercase because the checker lowercases the message first.
+cash app|3|Asks for Cash App, which has no buyer protection for tickets from strangers.
+cashapp|3|Asks for Cash App, which has no buyer protection for tickets from strangers.
+zelle|3|Asks for Zelle, and Zelle payments to strangers usually can't be reversed.
+venmo|2|Asks for Venmo, which doesn't protect you when buying from a stranger.
+friends and family|3|Asks for a "friends and family" payment, which skips purchase protection.
+f&f|3|Asks for a "friends and family" payment, which skips purchase protection.
+gift card|4|Asks to be paid with a gift card. Real sellers never do this.
+crypto|3|Asks to be paid in crypto, which can't be reversed.
+bitcoin|3|Asks to be paid in crypto, which can't be reversed.
+wire transfer|3|Asks for a wire transfer, which can't be reversed.
+pay first|3|Wants you to pay before you get the tickets.
+deposit|2|Asks for a deposit to "hold" the tickets.
+act fast|2|Pressures you to act fast, a classic scam move.
+first come first serve|2|Pressures you to hurry before someone else buys.
+selling for a friend|3|Says they are selling "for a friend," so you can't tell who really has the tickets.
+pdf|3|Offers PDF tickets. Real tickets transfer in the official app.
+screenshot|3|Offers screenshot tickets, which can be sold to many people at once.
+whatsapp|2|Wants to move the chat to another app where scams are harder to report.
+telegram|2|Wants to move the chat to another app where scams are harder to report.
+dm me|1|Wants to take the deal into private messages.
+no refunds|1|Says there are no refunds.
