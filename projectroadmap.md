@@ -11,18 +11,26 @@ Developer: Christian Greene (solo project)
 - [x] Find a related Python repository, read the code, and try running it (see Codebase Review below)
 
 ## Sprint 2 (Christian Greene)
-- [ ] Create `red_flags.txt` with scam phrases and a point value for each one
-- [ ] Write a `check_message()` function that searches a pasted message for each red flag (using `.lower()` and `in`) and adds up a risk score
-- [ ] Print a Stan / Suspicious / Scam verdict along with the list of red flags that were found
-- [ ] Add a price check that flags prices far below face value
-- [ ] Write 10 sample seller posts (5 that sound legit, 5 scams) and test the checker on all of them
+- [x] Create `red_flags.txt` with scam phrases and a point value for each one
+- [x] Write a `check_message()` function that searches a pasted message for each red flag (using `.lower()` and `in`) and adds up a risk score
+- [x] Print a Stan / Suspicious / Scam verdict along with the list of red flags that were found
+- [x] Add a price check that flags prices far below face value
+- [x] Write 10 sample seller posts (5 that sound legit, 5 scams) and test the checker on all of them
+
+### Sprint 2 Progress Notes
+- `stan_or_scam.py` was built in small steps, with one commit for each feature: scanning for red flags, the verdict and loop, the price check, and the sample post test mode.
+- `red_flags.txt` holds 21 scam phrases. Each line is `phrase|points|reason`, so I can add new scam phrases without changing the code.
+- The score turns into a verdict: **Stan** (0-2 points), **Suspicious** (3-5), or **Scam** (6+). A price under half of face value adds 3 points.
+- Typing `test` in the program runs every post in `sample_posts.txt`. Result: **10 out of 10 sample posts checked correctly**. All 5 legit posts got Stan. 4 scam posts got Scam and 1 got Suspicious (score 5), which still counts as caught.
+- Something I learned: one scam post only asked for a deposit and to move to WhatsApp, so it scored lower than the others. The "too early" tour date check in Sprint 3 should help catch posts like that.
 
 ## Sprint 3 (Christian Greene)
 - [ ] Create `tour_dates.txt` with official on-sale dates for Megan Thee Stallion and Beyoncé tours and add the "too early" check
 - [ ] Build the interface (Tkinter window or Flask page) that shows the verdict and red flags
-- [ ] Add next-step tips and the ReportFraud.ftc.gov link to every result
+- [x] Add next-step tips and the ReportFraud.ftc.gov link to every result (finished early, during Sprint 2)
 - [ ] Save each checked message and its verdict to a scam log file
 - [ ] Update README.md with screenshots and instructions for running the app
+- [ ] Add more real scam wording to `red_flags.txt` and more sample posts to test with
 
 ## Sprint 1 Codebase Review
 
