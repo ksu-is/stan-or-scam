@@ -41,6 +41,23 @@ def check_message(message, red_flags):
     return score, reasons
 
 
+def to_dollars(price_text):
+    # turns text like "$1,250.00" into 1250, or -1 if it isn't a price
+    price_text = price_text.replace("$", "").replace(",", "").strip()
+    if "." in price_text:
+        price_text = price_text.split(".")[0]
+    if price_text.isdigit():
+        return int(price_text)
+    return -1
+
+
+def check_price(price, face_value):
+    # a price under half of face value is too good to be true
+    if price > 0 and face_value > 0 and price < face_value / 2:
+        return 3, "The price is less than half of face value, which is too good to be true."
+    return 0, ""
+
+
 def get_verdict(score):
     if score >= 6:
         return "Scam"
@@ -48,6 +65,16 @@ def get_verdict(score):
         return "Suspicious"
     else:
         return "Stan"
+
+
+def check_post(message, price, face_value, red_flags):
+    # runs every check and returns the score, verdict, and reasons
+    score, reasons = check_message(message, red_flags)
+    price_points, price_reason = check_price(price, face_value)
+    if price_points > 0:
+        score = score + price_points
+        reasons.append(price_reason)
+    return score, get_verdict(score), reasons
 
 
 def print_result(score, verdict, reasons):
@@ -78,7 +105,9 @@ while True:
     elif message.strip() == "":
         print("Please paste a message first.")
     else:
-        score, reasons = check_message(message, red_flags)
-        print_result(score, get_verdict(score), reasons)
+        price = to_dollars(input("Asking price per ticket (press Enter to skip): "))
+        face_value = to_dollars(input("Face value per ticket (press Enter to skip): "))
+        score, verdict, reasons = check_post(message, price, face_value, red_flags)
+        print_result(score, verdict, reasons)
 
 print("Goodbye! Stay safe out there.")
