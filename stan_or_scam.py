@@ -92,6 +92,35 @@ def print_result(score, verdict, reasons):
     print()
 
 
+def run_samples(red_flags):
+    # tests the checker on every post in sample_posts.txt
+    # each line is: expected verdict|asking price|face value|the post
+    sample_file = open(os.path.join(FOLDER, "sample_posts.txt"), "r")
+    correct = 0
+    total = 0
+    line = sample_file.readline()
+    while line:
+        line = line.strip()
+        if line != "" and not line.startswith("#"):
+            parts = line.split("|")
+            expected = parts[0]
+            price = to_dollars(parts[1])
+            face_value = to_dollars(parts[2])
+            score, verdict, reasons = check_post(parts[3], price, face_value, red_flags)
+            total = total + 1
+            # a Suspicious verdict still counts as catching a scam post
+            if (expected == "Stan" and verdict == "Stan") or (expected == "Scam" and verdict != "Stan"):
+                correct = correct + 1
+                result = "OK"
+            else:
+                result = "MISSED"
+            print("Post", total, "- expected", expected, "- got", verdict, "(score " + str(score) + ") -", result)
+        line = sample_file.readline()
+    sample_file.close()
+    print(correct, "out of", total, "sample posts checked correctly")
+    print()
+
+
 # program flow
 print("Welcome to Stan or Scam? 🚨")
 print("Paste a ticket seller's post or DM and I'll check it for scam red flags.")
@@ -99,9 +128,11 @@ print()
 red_flags = load_red_flags("red_flags.txt")
 
 while True:
-    message = input("Paste the seller's message (or type quit): ")
+    message = input("Paste the seller's message (or type test or quit): ")
     if message.lower().strip() == "quit":
         break
+    elif message.lower().strip() == "test":
+        run_samples(red_flags)
     elif message.strip() == "":
         print("Please paste a message first.")
     else:
