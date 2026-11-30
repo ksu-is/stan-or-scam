@@ -29,6 +29,17 @@ A fan sees this post on X: *"2 Beyoncé floor seats $80 each!! Cash App only, fi
 - Tkinter or Flask for the interface
 - GitHub for version control
 
+## How to Run
+
+1. Download or clone this repository. Keep `stan_or_scam.py`, `red_flags.txt`, and `sample_posts.txt` in the same folder.
+2. Run the program with Python 3 (no installs needed): `python3 stan_or_scam.py`
+3. Paste a seller's post or DM, then enter the asking price and face value, or press Enter to skip them.
+4. Type `test` to run the checker on all 10 sample posts, or `quit` to stop.
+
+## Current Status
+
+The text-based version works. It scans a message for 21 red-flag phrases, checks the price against face value, gives a Stan / Suspicious / Scam verdict with reasons and next steps, and has a test mode that checks 10 out of 10 sample posts correctly. Next up (Sprint 3): the "too early" tour date check, a Tkinter or Flask interface, and a scam log.
+
 ## Project Goals
 
 The first version will be a text-based checker: paste in a message, and the program prints a risk score, a Stan / Suspicious / Scam verdict, and the red flags it found. After that, I'll add the "too early" tour date check, build the interface, and add the scam log. If time allows, I'll let users add their own red flags and artists.
