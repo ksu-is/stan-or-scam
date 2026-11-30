@@ -1,0 +1,51 @@
+# Stan or Scam? - a ticket scam checker for fans
+# Christian Greene
+# IS 3020 Application Development I, Kennesaw State University
+
+import os
+
+# find files in the same folder as this program, even if it is run from somewhere else
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_red_flags(filename):
+    # reads red_flags.txt into a list of [phrase, points, reason]
+    red_flags = []
+    flag_file = open(os.path.join(FOLDER, filename), "r")
+    line = flag_file.readline()
+    while line:
+        line = line.strip()
+        # skip blank lines and comment lines that start with #
+        if line != "" and not line.startswith("#"):
+            parts = line.split("|")
+            if len(parts) == 3:
+                red_flags.append([parts[0].lower(), int(parts[1]), parts[2]])
+        line = flag_file.readline()
+    flag_file.close()
+    return red_flags
+
+
+def check_message(message, red_flags):
+    # adds up points for every red flag phrase found in the message
+    score = 0
+    reasons = []
+    message = message.lower()
+    for flag in red_flags:
+        phrase = flag[0]
+        points = flag[1]
+        reason = flag[2]
+        # only count each reason once (like "cash app" and "cashapp")
+        if phrase in message and reason not in reasons:
+            score = score + points
+            reasons.append(reason)
+    return score, reasons
+
+
+# program flow
+print("Welcome to Stan or Scam? 🚨")
+red_flags = load_red_flags("red_flags.txt")
+message = input("Paste the seller's message: ")
+score, reasons = check_message(message, red_flags)
+print("Risk score:", score)
+for reason in reasons:
+    print(" -", reason)
