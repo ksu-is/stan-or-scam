@@ -22,3 +22,8 @@ whatsapp|2|Wants to move the chat to another app where scams are harder to repor
 telegram|2|Wants to move the chat to another app where scams are harder to report.
 dm me|1|Wants to take the deal into private messages.
 no refunds|1|Says there are no refunds.
+apple cash|2|Asks for Apple Cash, which works like cash and is hard to get back.
+email the tickets|2|Says they will email the tickets instead of transferring them in the official app.
+text me|1|Wants to move the deal to texting, away from the platform.
+urgent|2|Uses urgent wording to rush you into paying.
+won't last|2|Pressures you by saying the deal won't last.
