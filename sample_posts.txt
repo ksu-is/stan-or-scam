@@ -1,13 +1,18 @@
 # Sample seller posts I wrote to test Stan or Scam?
-# Each line is: expected verdict|asking price|face value|the post
+# Each line is: expected verdict|asking price|face value|post date (YYYY-MM-DD, can be blank)|the post
 # Stan posts sound legit. Scam posts have the red flags real scammers use.
-Stan|$250|$250|Selling 2 Beyonce tickets for the Atlanta show, section 112. I'll transfer them through Ticketmaster after you buy. $250 each, which is face value.
-Stan|$180|$175|Can't make the Megan Thee Stallion show anymore, so I listed my 2 tickets on Ticketmaster resale. Link is in my bio.
-Stan|$95|$90|Have one extra ticket to the Hot Girl Summer show. I'll transfer it in the Ticketmaster app, and PayPal goods and services is fine.
-Stan|$300|$275|Selling my Cowboy Carter floor ticket on StubHub so we both have buyer protection. Message me if you have questions.
-Stan|$60|$60|Two lawn tickets for Saturday, $60 each, which is what I paid. Meet me at the box office and I'll transfer them in the app.
-Scam|$80|$250|2 Beyonce floor seats $80 each!! Cash App only, first come first serve, DM me fast
-Scam|$150|$200|Selling for a friend who can't go anymore. Zelle friends and family only, and I'll send the PDF tickets right after.
-Scam|$100|$150|Megan tickets available NOW, act fast!! Pay with an Apple gift card and I'll send a screenshot of the tickets.
-Scam|$120|$180|Text me on WhatsApp for Beyonce tickets. Deposit required to hold them, no refunds.
-Scam|$40|$200|Front row Megan Thee Stallion tickets $40 each, Venmo only. Pay first and I'll send them tonight.
+Stan|$250|$250||Selling 2 Beyonce tickets for the Atlanta show, section 112. I'll transfer them through Ticketmaster after you buy. $250 each, which is face value.
+Stan|$180|$175||Can't make the Megan Thee Stallion show anymore, so I listed my 2 tickets on Ticketmaster resale. Link is in my bio.
+Stan|$95|$90||Have one extra ticket to the Hot Girl Summer show. I'll transfer it in the Ticketmaster app, and PayPal goods and services is fine.
+Stan|$300|$275||Selling my Cowboy Carter floor ticket on StubHub so we both have buyer protection. Message me if you have questions.
+Stan|$60|$60||Two lawn tickets for Saturday, $60 each, which is what I paid. Meet me at the box office and I'll transfer them in the app.
+Scam|$80|$250||2 Beyonce floor seats $80 each!! Cash App only, first come first serve, DM me fast
+Scam|$150|$200||Selling for a friend who can't go anymore. Zelle friends and family only, and I'll send the PDF tickets right after.
+Scam|$100|$150||Megan tickets available NOW, act fast!! Pay with an Apple gift card and I'll send a screenshot of the tickets.
+Scam|$120|$180||Text me on WhatsApp for Beyonce tickets. Deposit required to hold them, no refunds.
+Scam|$40|$200||Front row Megan Thee Stallion tickets $40 each, Venmo only. Pay first and I'll send them tonight.
+Scam|$300|$350|2025-02-05|Beyonce Cowboy Carter tickets available now!! Floor seats, dm me to buy before they're gone
+Stan|$350|$350|2025-03-01|Selling 2 Cowboy Carter tickets I got in the presale. I'll transfer them through Ticketmaster.
+Scam|$90|$120|2024-03-10|Hot Girl Summer Tour tickets ready to go! Zelle only, first come first serve
+Stan|$120|$120|2024-04-02|Can't go to the Hot Girl Summer show in Atlanta anymore, so my tickets are listed on Ticketmaster resale.
+Scam|$75|$200||Selling 2 tickets, URGENT. Pay with crypto or a gift card and I'll email the tickets tonight.
