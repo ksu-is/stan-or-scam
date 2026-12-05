@@ -1,0 +1,5 @@
+# Official ticket on-sale dates for the "too early" check
+# Each line is: keywords|tour name|first on-sale date (YYYY-MM-DD)|general on-sale date|source
+# The first on-sale date is the first presale. Anyone selling before it can't have real tickets yet.
+beyonce,beyoncé,cowboy carter|Beyoncé Cowboy Carter Tour|2025-02-11|2025-02-14|NBC and FOX 13 (BeyHive presale Feb 11, general sale Feb 14)
+megan thee stallion,hot girl summer|Megan Thee Stallion Hot Girl Summer Tour|2024-03-20|2024-03-22|Live Nation and Uproxx (Citi presale Mar 20, general sale Mar 22)
