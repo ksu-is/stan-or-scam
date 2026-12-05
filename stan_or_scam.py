@@ -3,6 +3,7 @@
 # IS 3020 Application Development I, Kennesaw State University
 
 import os
+import datetime
 
 # find files in the same folder as this program, even if it is run from somewhere else
 FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -58,6 +59,11 @@ def check_price(price, face_value):
     return 0, ""
 
 
+def today():
+    # today's date as YYYY-MM-DD
+    return datetime.date.today().isoformat()
+
+
 def get_verdict(score):
     if score >= 6:
         return "Scam"
@@ -92,6 +98,13 @@ def print_result(score, verdict, reasons):
     print()
 
 
+def save_to_log(message, verdict, score):
+    # adds this check to scam_log.txt so fans can look back at known scam wording
+    log_file = open(os.path.join(FOLDER, "scam_log.txt"), "a")
+    log_file.write(today() + "|" + verdict + "|" + str(score) + "|" + message.replace("\n", " ") + "\n")
+    log_file.close()
+
+
 def run_samples(red_flags):
     # tests the checker on every post in sample_posts.txt
     # each line is: expected verdict|asking price|face value|the post
@@ -121,24 +134,32 @@ def run_samples(red_flags):
     print()
 
 
-# program flow
-print("Welcome to Stan or Scam? 🚨")
-print("Paste a ticket seller's post or DM and I'll check it for scam red flags.")
-print()
-red_flags = load_red_flags("red_flags.txt")
+def main():
+    print("Welcome to Stan or Scam? 🚨")
+    print("Paste a ticket seller's post or DM and I'll check it for scam red flags.")
+    print()
+    red_flags = load_red_flags("red_flags.txt")
 
-while True:
-    message = input("Paste the seller's message (or type test or quit): ")
-    if message.lower().strip() == "quit":
-        break
-    elif message.lower().strip() == "test":
-        run_samples(red_flags)
-    elif message.strip() == "":
-        print("Please paste a message first.")
-    else:
-        price = to_dollars(input("Asking price per ticket (press Enter to skip): "))
-        face_value = to_dollars(input("Face value per ticket (press Enter to skip): "))
-        score, verdict, reasons = check_post(message, price, face_value, red_flags)
-        print_result(score, verdict, reasons)
+    while True:
+        message = input("Paste the seller's message (or type test or quit): ")
+        if message.lower().strip() == "quit":
+            break
+        elif message.lower().strip() == "test":
+            run_samples(red_flags)
+        elif message.strip() == "":
+            print("Please paste a message first.")
+        else:
+            price = to_dollars(input("Asking price per ticket (press Enter to skip): "))
+            face_value = to_dollars(input("Face value per ticket (press Enter to skip): "))
+            score, verdict, reasons = check_post(message, price, face_value, red_flags)
+            print_result(score, verdict, reasons)
+            save_to_log(message, verdict, score)
+            print("Saved to scam_log.txt")
+            print()
 
-print("Goodbye! Stay safe out there.")
+    print("Goodbye! Stay safe out there.")
+
+
+# only run the program when this file is run directly (so other files can reuse these functions)
+if __name__ == "__main__":
+    main()
