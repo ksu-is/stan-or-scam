@@ -25,12 +25,25 @@ Developer: Christian Greene (solo project)
 - Something I learned: one scam post only asked for a deposit and to move to WhatsApp, so it scored lower than the others. The "too early" tour date check in Sprint 3 should help catch posts like that.
 
 ## Sprint 3 (Christian Greene)
-- [ ] Create `tour_dates.txt` with official on-sale dates for Megan Thee Stallion and Beyoncé tours and add the "too early" check
-- [ ] Build the interface (Tkinter window or Flask page) that shows the verdict and red flags
+- [x] Create `tour_dates.txt` with official on-sale dates for Megan Thee Stallion and Beyoncé tours and add the "too early" check
+- [x] Build the interface (Tkinter window) that shows the verdict and red flags
 - [x] Add next-step tips and the ReportFraud.ftc.gov link to every result (finished early, during Sprint 2)
-- [ ] Save each checked message and its verdict to a scam log file
-- [ ] Update README.md with screenshots and instructions for running the app
-- [ ] Add more real scam wording to `red_flags.txt` and more sample posts to test with
+- [x] Save each checked message and its verdict to a scam log file
+- [x] Update README.md with instructions for running the app
+- [x] Add more real scam wording to `red_flags.txt` and more sample posts to test with
+- [x] Create a one-slide PowerPoint introducing the project (`StanOrScam_ChristianGreene.pptx`)
+
+### Sprint 3 Progress Notes
+- Moved the program flow into `main()` with an `if __name__ == "__main__"` check, so the window version can import and reuse the same checker functions.
+- `scam_log.txt` saves the date, verdict, score, and message for every post that gets checked.
+- `tour_dates.txt` holds real on-sale dates: Beyoncé's Cowboy Carter Tour (BeyHive presale Feb 11, 2025) and Megan Thee Stallion's Hot Girl Summer Tour (Citi presale Mar 20, 2024). A post that mentions the tour and was made before that date gets 5 points, because the seller couldn't have had real tickets yet.
+- Added 5 more red flags (26 total) and 5 more sample posts, including two too-early scams. Test result: **15 out of 15 sample posts checked correctly**.
+- `stan_or_scam_gui.py` is a Tkinter window with a color-coded verdict: green for Stan, yellow for Suspicious, red for Scam.
+
+## Future Ideas
+- [ ] Add more tours and artists to `tour_dates.txt`
+- [ ] Let fans add their own red flags from the app window
+- [ ] Turn the app into a Flask web page so fans can use it from their phones
 
 ## Sprint 1 Codebase Review
 
